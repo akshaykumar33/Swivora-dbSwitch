@@ -51,15 +51,15 @@ export function LivePlayground() {
 
         {/* Target Dialect Buttons */}
         <div className="flex items-center space-x-2">
-          <span className="text-[11px] text-slate-400 font-medium mr-1 hidden sm:inline">Target Dialect:</span>
+          <span className="text-xs text-slate-400 font-medium mr-1 hidden sm:inline">Target Dialect:</span>
           {(['postgres', 'mongodb', 'mysql', 'sqlite'] as const).map((d) => (
             <button
               key={d}
               onClick={() => setDialect(d)}
               className={`px-3 py-1 text-xs font-semibold rounded-lg capitalize transition-all ${
                 dialect === d
-                  ? 'bg-cyber-emerald text-background font-bold shadow-md shadow-cyber-emerald/30'
-                  : 'bg-background/60 text-slate-400 hover:text-white border border-card-border'
+                  ? 'bg-cyber-emerald text-white font-bold shadow-md shadow-cyber-emerald/30'
+                  : 'bg-background/60 text-slate-400 hover:text-slate-50 border border-card-border'
               }`}
             >
               {d}
@@ -77,7 +77,7 @@ export function LivePlayground() {
               <Layers className="h-4 w-4 text-cyber-cyan" />
               <span>Query Parameters</span>
             </h4>
-            <span className="flex items-center space-x-1 text-[10px] text-cyber-emerald bg-cyber-emerald/10 px-2 py-0.5 rounded-full border border-cyber-emerald/30">
+            <span className="flex items-center space-x-1 text-xs text-cyber-emerald bg-cyber-emerald/10 px-2 py-0.5 rounded-full border border-cyber-emerald/30">
               <Sparkles className="h-3 w-3" />
               <span>Live Reactive</span>
             </span>
@@ -89,8 +89,9 @@ export function LivePlayground() {
               <input
                 type="text"
                 value={entityName}
+                aria-label="Table name"
                 onChange={(e) => setEntityName(e.target.value)}
-                className="w-full h-9 rounded-lg bg-card px-3 text-white border border-card-border focus:border-cyber-emerald focus:outline-none transition-all font-mono"
+                className="w-full h-9 rounded-lg bg-card px-3 text-slate-50 border border-card-border focus:border-cyber-emerald focus:outline-none transition-all font-mono"
               />
             </div>
 
@@ -99,8 +100,9 @@ export function LivePlayground() {
               <input
                 type="text"
                 value={filterValue}
+                aria-label="Filter value"
                 onChange={(e) => setFilterValue(e.target.value)}
-                className="w-full h-9 rounded-lg bg-card px-3 text-white border border-card-border focus:border-cyber-emerald focus:outline-none transition-all font-mono"
+                className="w-full h-9 rounded-lg bg-card px-3 text-slate-50 border border-card-border focus:border-cyber-emerald focus:outline-none transition-all font-mono"
               />
             </div>
 
@@ -111,6 +113,7 @@ export function LivePlayground() {
               </div>
               <input
                 type="range"
+                aria-label="Row limit"
                 min={1}
                 max={100}
                 value={limit}
@@ -120,20 +123,20 @@ export function LivePlayground() {
             </div>
           </div>
 
-          <div className="pt-2 border-t border-card-border text-[11px] text-slate-400 space-y-1">
+          <div className="pt-2 border-t border-card-border text-xs text-slate-400 space-y-1">
             <div className="flex justify-between">
               <span>AST Transformation Pass:</span>
               <span className="text-emerald-400 font-mono font-semibold">ASTOptimizer (Pass 1)</span>
             </div>
             <div className="flex justify-between">
-              <span>Compiler Latency:</span>
-              <span className="text-cyan-400 font-mono font-semibold">&lt; 0.12 ms</span>
+              <span>Where it runs:</span>
+              <span className="text-cyan-400 font-mono font-semibold">Runs in your browser</span>
             </div>
           </div>
         </div>
 
         {/* Right Column: Live Output Display */}
-        <div className="lg:col-span-7 p-6 bg-[#05070d] flex flex-col justify-between relative">
+        <div className="lg:col-span-7 p-6 bg-slate-950 flex flex-col justify-between relative">
           <div className="flex items-center justify-between mb-3">
             <span className="text-xs font-mono font-semibold text-slate-300 flex items-center space-x-1.5">
               <Database className="h-4 w-4 text-cyber-emerald" />
@@ -142,7 +145,7 @@ export function LivePlayground() {
 
             <button
               onClick={handleCopy}
-              className="flex items-center space-x-1 text-xs text-slate-400 hover:text-white transition-colors bg-card/60 px-2.5 py-1 rounded-lg border border-card-border"
+              className="flex items-center space-x-1 text-xs text-slate-400 hover:text-slate-50 transition-colors bg-card/60 px-2.5 py-1 rounded-lg border border-card-border"
             >
               {copied ? <Check className="h-3.5 w-3.5 text-cyber-emerald" /> : <Copy className="h-3.5 w-3.5" />}
               <span>{copied ? 'Copied' : 'Copy'}</span>

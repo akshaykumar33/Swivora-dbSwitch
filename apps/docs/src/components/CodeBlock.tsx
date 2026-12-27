@@ -27,9 +27,9 @@ export function CodeBlock({
   const lines = code.trim().split('\n');
 
   return (
-    <div className="w-full rounded-2xl border border-card-border bg-[#0b0e17] shadow-2xl overflow-hidden glass-card-sexy my-4">
+    <div className="w-full rounded-2xl border border-card-border bg-slate-950 shadow-2xl overflow-hidden glass-card-sexy my-4">
       {/* Code Block Window Bar */}
-      <div className="flex items-center justify-between border-b border-card-border bg-[#080a12] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-card-border bg-slate-950 px-4 py-3">
         <div className="flex items-center space-x-3">
           <div className="flex space-x-1.5">
             <div className="h-3 w-3 rounded-full bg-rose-500/80"></div>
@@ -42,7 +42,7 @@ export function CodeBlock({
               <span>{title}</span>
             </span>
           ) : (
-            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-semibold pl-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-400 font-semibold pl-2">
               {language}
             </span>
           )}
@@ -50,7 +50,7 @@ export function CodeBlock({
 
         <button
           onClick={handleCopy}
-          className="flex items-center space-x-1.5 text-xs text-slate-400 hover:text-white transition-colors bg-card/60 px-2.5 py-1 rounded-lg border border-card-border"
+          className="flex items-center space-x-1.5 text-xs text-slate-400 hover:text-slate-50 transition-colors bg-card/60 px-2.5 py-1 rounded-lg border border-card-border"
         >
           {copied ? <Check className="h-3.5 w-3.5 text-cyber-emerald" /> : <Copy className="h-3.5 w-3.5" />}
           <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -58,10 +58,10 @@ export function CodeBlock({
       </div>
 
       {/* Code Content Container */}
-      <div className="px-4 py-3 overflow-x-auto text-xs font-mono leading-relaxed bg-[#05070d] relative">
+      <div className="px-4 py-3 overflow-x-auto text-xs font-mono leading-relaxed bg-slate-950 relative">
         <div className="flex min-w-full w-max">
           {showLineNumbers && (
-            <div className="sticky left-0 bg-[#05070d] z-10 select-none text-slate-600 text-right pr-4 border-r border-card-border/60 space-y-1 shrink-0">
+            <div className="sticky left-0 bg-slate-950 z-10 select-none text-slate-600 text-right pr-4 border-r border-card-border/60 space-y-1 shrink-0">
               {lines.map((_, i) => (
                 <div key={`line-num-${i}`}>{i + 1}</div>
               ))}
