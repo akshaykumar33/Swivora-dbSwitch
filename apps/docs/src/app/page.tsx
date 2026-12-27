@@ -1,175 +1,78 @@
 'use client';
 
-import React from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import {
-  Database,
-  ArrowRight,
-  Cpu,
-  Layers,
-  ShieldCheck,
-  Zap,
-  Globe,
-  Sparkles,
-  Activity,
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { CodeComparisonTabs } from '../components/CodeComparisonTabs';
 import { LivePlayground } from '../components/LivePlayground';
 import { CapabilityInspector } from '../components/CapabilityInspector';
 
+const features = [
+  {
+    title: 'One schema for every database',
+    text: 'Declare an entity once. MorphDB writes the PostgreSQL and MySQL tables and the MongoDB validation rules from it.',
+    look: 'bg-cyber-emerald text-white sm:col-span-2 lg:row-span-2 min-h-[300px]',
+    big: true,
+  },
+  { title: 'Queries become a tree', text: 'Each database gets its own compiler for the same query tree.', look: 'bg-[#f6d5e1] text-[#4b0a25]' },
+  { title: 'Knows what each database can do', text: 'Checks for joins, savepoints and transactions before it runs.', look: 'bg-card text-slate-50 border border-card-border' },
+  { title: 'Typed end to end', text: 'Types come straight from your schema, with no code generator.', look: 'bg-[#2f1a26] text-[#fbf4f8]' },
+  { title: 'Tracks every change', text: 'Knows which records are new, clean or changed, and saves them together.', look: 'bg-[#e4dee9] text-[#26121d]' },
+];
+
+const wrap = 'mx-auto max-w-[1400px] px-4 sm:px-8';
+const heading = 'text-3xl sm:text-5xl font-bold text-slate-50 max-w-[20ch]';
+
 export default function LandingPage() {
+  const reduce = useReducedMotion();
   return (
-    <div className="space-y-28 pb-24 bg-ambient-glow">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden pt-20 pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center space-y-8">
-            {/* Top Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center space-x-2 rounded-full bg-gradient-to-r from-cyber-emerald/15 via-cyber-cyan/15 to-cyber-violet/15 px-4 py-1.5 text-xs font-semibold text-cyber-emerald border border-cyber-emerald/30 shadow-inner"
-            >
-              <Sparkles className="h-4 w-4 text-cyber-emerald" />
-              <span>Universal Data Abstraction Layer (UDAL) for TypeScript</span>
-            </motion.div>
-
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-slate-50 leading-[1.1]"
-            >
-              Write Once. <br />
-              <span className="text-gradient-emerald-cyan">Connect Everywhere.</span>
-            </motion.h1>
-
-            {/* Sub-headline */}
-            <motion.p
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mx-auto max-w-3xl text-base sm:text-xl text-slate-300 font-normal leading-relaxed"
-            >
-              MorphDB translates schemas, queries, and transactions across <strong className="text-slate-50">PostgreSQL</strong>, <strong className="text-slate-50">MongoDB</strong>, <strong className="text-slate-50">MySQL</strong>, and <strong className="text-slate-50">SQLite</strong> while keeping application logic 100% decoupled from physical database drivers.
-            </motion.p>
-
-            {/* CTAs */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="flex flex-wrap justify-center gap-4 pt-4"
-            >
-              <Link
-                href="/docs/getting-started"
-                className="flex items-center space-x-2.5 rounded-xl clay-accent px-7 py-4 text-sm font-bold text-white shadow-xl shadow-cyber-emerald/25 hover:scale-105 transition-all"
-              >
-                <span>Get Started</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-
-              <Link
-                href="/docs/schema"
-                className="flex items-center space-x-2.5 rounded-xl bg-card/90 px-7 py-4 text-sm font-semibold text-slate-200 border border-card-border hover:border-cyber-emerald/50 hover:text-slate-50 transition-all glass-card-sexy"
-              >
-                <Database className="h-4 w-4 text-cyber-emerald" />
-                <span>Explore Universal Schema IR</span>
-              </Link>
-            </motion.div>
+    <div className="space-y-24 pb-24">
+      <section className={`${wrap} grid items-center gap-10 py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[5fr_7fr] lg:gap-16`}>
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <h1 className="text-5xl font-bold leading-[1.02] text-slate-50 sm:text-6xl xl:text-7xl">
+            Write once. Connect everywhere.
+          </h1>
+          <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-slate-400">
+            One TypeScript schema and one query style for PostgreSQL, MongoDB, MySQL and SQLite.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/docs/getting-started" className="clay-accent inline-flex min-h-[52px] items-center rounded-xl px-7 font-semibold">
+              Get Started
+            </Link>
+            <Link href="/docs/schema" className="inline-flex min-h-[52px] items-center rounded-xl border-2 border-cyber-emerald px-7 font-semibold text-cyber-emerald transition-colors hover:bg-cyber-emerald hover:text-white">
+              Explore the schema
+            </Link>
           </div>
-
-          {/* Interactive Code Comparison Section */}
-          <div className="mt-16 mx-auto max-w-5xl">
-            <CodeComparisonTabs />
-          </div>
+        </motion.div>
+        <div className="min-w-0">
+          <CodeComparisonTabs />
         </div>
       </section>
 
-      {/* Live Interactive AST Playground Section */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-10">
-          <div className="inline-flex items-center space-x-2 rounded-full bg-cyber-cyan/10 px-3 py-1 text-xs font-semibold text-cyber-cyan border border-cyber-cyan/30">
-            <Activity className="h-3.5 w-3.5" />
-            <span>Interactive Live Engine Demo</span>
-          </div>
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-50">
-            Real-Time AST Compilation Playground
-          </h2>
-          <p className="text-sm text-slate-400 max-w-xl mx-auto">
-            Edit parameters dynamically and observe how MorphDB lowers query ASTs into target SQL and BSON aggregation pipelines.
-          </p>
-        </div>
-
+      <section className={wrap}>
+        <h2 className={heading}>Change the query, watch it translate</h2>
+        <p className="mb-10 mt-4 max-w-[52ch] text-lg text-slate-400">Pick a database and edit the values to see the query MorphDB would send.</p>
         <LivePlayground />
       </section>
 
-      {/* Feature Grid Section */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center space-y-3 mb-14">
-          <h2 className="text-3xl sm:text-5xl font-black text-slate-50">
-            Enterprise Architecture Standards
-          </h2>
-          <p className="text-sm text-slate-400 max-w-xl mx-auto">
-            Architected following Clean Architecture, AST Compiler lowering passes, and strict SOLID engineering principles.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <FeatureCard
-            icon={<Layers className="h-6 w-6 text-cyber-emerald" />}
-            title="Universal Schema IR"
-            description="Declare polyglot entity schemas once. Automatically generates PostgreSQL SQL DDL, MySQL DDL, and MongoDB BSON document validation schemas."
-          />
-          <FeatureCard
-            icon={<Cpu className="h-6 w-6 text-cyber-cyan" />}
-            title="AST Compiler Pipeline"
-            description="Fluent queries lower into immutable AST nodes. Dialect visitor compilers translate ASTs to parameterized SQL or Aggregation Pipelines."
-          />
-          <FeatureCard
-            icon={<ShieldCheck className="h-6 w-6 text-cyber-violet" />}
-            title="Dynamic Capability Matrix"
-            description="Advertises database capabilities at runtime. Asserts feature availability (joins, savepoints, ACID transactions) before execution."
-          />
-          <FeatureCard
-            icon={<Zap className="h-6 w-6 text-amber-400" />}
-            title="Unit of Work & Identity Map"
-            description="Tracks transactional entity states (clean, dirty, new) and ensures JavaScript object reference equality across operations."
-          />
-          <FeatureCard
-            icon={<Globe className="h-6 w-6 text-blue-400" />}
-            title="Zero-Magic Type Safety"
-            description="100% TypeScript generics with inferential static type extraction (InferEntity). Zero binary code generators or opaque IPC proxies."
-          />
-          <FeatureCard
-            icon={<Sparkles className="h-6 w-6 text-emerald-400" />}
-            title="AsyncLocalStorage Context"
-            description="Propagates multi-tenant IDs and transaction session handles implicitly across asynchronous call stacks."
-          />
-        </div>
+      <section className={wrap}>
+        <h2 className={heading}>What MorphDB takes care of</h2>
+        <ul className="mt-10 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          {features.map((feature) => (
+            <li key={feature.title} className={`flex flex-col justify-end rounded-[20px] p-6 ${feature.look}`}>
+              <h3 className={feature.big ? 'text-3xl font-bold sm:text-4xl' : 'mt-14 text-xl font-bold'}>{feature.title}</h3>
+              <p className={feature.big ? 'mt-3 max-w-[40ch] text-lg' : 'mt-2 leading-relaxed'}>{feature.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Dynamic Capability Inspector Section */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className={wrap}>
         <CapabilityInspector />
       </section>
     </div>
-  );
-}
-
-function FeatureCard({ icon, title, description }: { icon: React.ReactNode; title: string; description: string }) {
-  return (
-    <motion.div
-      whileHover={{ scale: 1.02 }}
-      transition={{ duration: 0.2 }}
-      className="rounded-2xl border border-card-border bg-card/70 p-7 glass-card-sexy space-y-4"
-    >
-      <div className="p-3 rounded-xl bg-background/90 w-fit border border-card-border shadow-inner">{icon}</div>
-      <h3 className="text-lg font-bold text-slate-50">{title}</h3>
-      <p className="text-xs text-slate-400 leading-relaxed">{description}</p>
-    </motion.div>
   );
 }

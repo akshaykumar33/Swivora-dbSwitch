@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { Database, Heart } from 'lucide-react';
+import { Database } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -46,11 +46,6 @@ export function Footer() {
 
         <div className="mt-8 border-t border-card-border pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
           <p>© {new Date().getFullYear()} MorphDB Open Source Project. Released under MIT License.</p>
-          <div className="flex items-center space-x-1 mt-2 sm:mt-0">
-            <span>Built with</span>
-            <Heart className="h-3.5 w-3.5 text-rose-500 fill-rose-500" />
-            <span>by Founding Engineering Team</span>
-          </div>
         </div>
       </div>
     </footer>

@@ -129,8 +129,8 @@ export function LivePlayground() {
               <span className="text-emerald-400 font-mono font-semibold">ASTOptimizer (Pass 1)</span>
             </div>
             <div className="flex justify-between">
-              <span>Compiler Latency:</span>
-              <span className="text-cyan-400 font-mono font-semibold">&lt; 0.12 ms</span>
+              <span>Where it runs:</span>
+              <span className="text-cyan-400 font-mono font-semibold">Runs in your browser</span>
             </div>
           </div>
         </div>

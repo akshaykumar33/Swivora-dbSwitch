@@ -138,7 +138,7 @@ function CapabilityCard({ title, supported }: { title: string; supported: boolea
     <div
       className={`rounded-xl p-4 border flex flex-col justify-between space-y-3 transition-all ${
         supported
-          ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-400'
+          ? 'bg-[#f6d5e1] border-transparent text-[#4b0a25]'
           : 'bg-slate-900/40 border-slate-800 text-slate-500'
       }`}
     >

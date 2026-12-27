@@ -66,38 +66,38 @@ export function CodeComparisonTabs() {
       <div className="flex flex-wrap items-center space-x-2 bg-card/80 p-2 rounded-xl border border-card-border w-fit glass-card-sexy">
         <button
           onClick={() => setActiveTab('schema')}
-          className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
+          className={`flex items-center space-x-2 rounded-lg min-h-11 px-5 text-sm font-bold transition-all ${
             activeTab === 'schema'
               ? 'clay-accent text-white shadow-lg shadow-cyber-emerald/20'
               : 'text-slate-400 hover:text-slate-50'
           }`}
         >
           <Code2 className="h-4 w-4" />
-          <span>1. Universal Schema IR</span>
+          <span>Your schema</span>
         </button>
 
         <button
           onClick={() => setActiveTab('postgres')}
-          className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
+          className={`flex items-center space-x-2 rounded-lg min-h-11 px-5 text-sm font-bold transition-all ${
             activeTab === 'postgres'
-              ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-slate-50 shadow-lg shadow-blue-500/20'
+              ? 'clay-accent text-white'
               : 'text-slate-400 hover:text-slate-50'
           }`}
         >
           <Database className="h-4 w-4" />
-          <span>2. PostgreSQL SQL Compiler</span>
+          <span>PostgreSQL</span>
         </button>
 
         <button
           onClick={() => setActiveTab('mongodb')}
-          className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
+          className={`flex items-center space-x-2 rounded-lg min-h-11 px-5 text-sm font-bold transition-all ${
             activeTab === 'mongodb'
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-50 shadow-lg shadow-emerald-500/20'
+              ? 'clay-accent text-white'
               : 'text-slate-400 hover:text-slate-50'
           }`}
         >
           <Sparkles className="h-4 w-4" />
-          <span>3. MongoDB Aggregation Lowering</span>
+          <span>MongoDB</span>
         </button>
       </div>
 
@@ -115,10 +115,10 @@ export function CodeComparisonTabs() {
             language={activeTab === 'postgres' ? 'sql' : 'typescript'}
             title={
               activeTab === 'schema'
-                ? 'schema.ts — MorphDB Schema IR'
+                ? 'schema.ts: MorphDB Schema IR'
                 : activeTab === 'postgres'
-                ? 'query.sql — Lowered Parameterized SQL'
-                : 'pipeline.js — Lowered Mongo Aggregation Pipeline'
+                ? 'query.sql: Lowered Parameterized SQL'
+                : 'pipeline.js: Lowered Mongo Aggregation Pipeline'
             }
           />
         </motion.div>
