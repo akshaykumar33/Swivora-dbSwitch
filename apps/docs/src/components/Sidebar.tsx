@@ -64,7 +64,7 @@ export function Sidebar({ activeHref }: { activeHref?: string }) {
                       className={`block rounded-lg px-3 py-1.5 font-medium transition-all ${
                         isActive
                           ? 'bg-cyber-emerald/15 text-cyber-emerald border border-cyber-emerald/30'
-                          : 'text-slate-300 hover:bg-card/50 hover:text-white'
+                          : 'text-slate-300 hover:bg-card/50 hover:text-slate-50'
                       }`}
                     >
                       {item.title}

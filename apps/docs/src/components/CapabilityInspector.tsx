@@ -85,7 +85,7 @@ export function CapabilityInspector() {
     <div className="w-full rounded-2xl border border-card-border bg-card/80 p-6 glass-card-sexy space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-card-border pb-5">
         <div>
-          <h3 className="text-xl font-bold text-white flex items-center space-x-2">
+          <h3 className="text-xl font-bold text-slate-50 flex items-center space-x-2">
             <ShieldCheck className="h-5 w-5 text-cyber-emerald" />
             <span>Interactive Dynamic Capability Matrix</span>
           </h3>
@@ -102,8 +102,8 @@ export function CapabilityInspector() {
               onClick={() => setSelectedEngine(e.name)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
                 selectedEngine === e.name
-                  ? 'bg-gradient-to-r from-cyber-emerald to-cyber-cyan text-background font-bold shadow-md shadow-cyber-emerald/20'
-                  : 'bg-background/80 text-slate-400 hover:text-white border border-card-border'
+                  ? 'clay-accent text-white font-bold shadow-md shadow-cyber-emerald/20'
+                  : 'bg-background/80 text-slate-400 hover:text-slate-50 border border-card-border'
               }`}
             >
               {e.name}
@@ -125,7 +125,7 @@ export function CapabilityInspector() {
       <div className="flex items-center space-x-2 rounded-xl bg-background/60 p-4 border border-card-border text-xs text-slate-300">
         <Info className="h-4 w-4 text-cyber-cyan shrink-0" />
         <div>
-          <span className="font-semibold text-white mr-1.5">{engine.name} ({engine.paradigm}):</span>
+          <span className="font-semibold text-slate-50 mr-1.5">{engine.name} ({engine.paradigm}):</span>
           <span className="text-slate-400">{engine.notes}</span>
         </div>
       </div>
@@ -151,7 +151,7 @@ function CapabilityCard({ title, supported }: { title: string; supported: boolea
         )}
       </div>
 
-      <span className="text-[10px] font-bold uppercase tracking-wider">
+      <span className="text-xs font-bold uppercase tracking-wider">
         {supported ? 'Supported' : 'Not Supported'}
       </span>
     </div>

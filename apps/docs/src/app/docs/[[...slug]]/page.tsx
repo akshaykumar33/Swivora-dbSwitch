@@ -22,19 +22,19 @@ export default function DynamicDocsPage({ params }: Props) {
           <BookOpen className="h-3.5 w-3.5 text-cyber-emerald" />
           <span>Docs</span>
           <span>/</span>
-          <span className="font-semibold text-white capitalize">{slugPath.replace('/', ' / ')}</span>
+          <span className="font-semibold text-slate-50 capitalize">{slugPath.replace('/', ' / ')}</span>
         </div>
 
         {/* Header Title & Summary */}
         <div className="space-y-3 border-b border-card-border pb-6">
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight font-outfit">{content.title}</h1>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">{content.title}</h1>
           <p className="text-sm text-slate-400 leading-relaxed">{content.summary}</p>
         </div>
 
         {/* Render Sections */}
         {content.sections.map((sec) => (
           <section key={sec.id} id={sec.id} className="space-y-4 scroll-mt-24">
-            <h2 className="text-xl font-bold text-white flex items-center space-x-2 font-outfit">
+            <h2 className="text-xl font-bold text-slate-50 flex items-center space-x-2">
               <span className="text-cyber-emerald">#</span>
               <span>{sec.title}</span>
             </h2>

@@ -68,8 +68,8 @@ export function CodeComparisonTabs() {
           onClick={() => setActiveTab('schema')}
           className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
             activeTab === 'schema'
-              ? 'bg-gradient-to-r from-cyber-emerald to-cyber-cyan text-background shadow-lg shadow-cyber-emerald/20'
-              : 'text-slate-400 hover:text-white'
+              ? 'clay-accent text-white shadow-lg shadow-cyber-emerald/20'
+              : 'text-slate-400 hover:text-slate-50'
           }`}
         >
           <Code2 className="h-4 w-4" />
@@ -80,8 +80,8 @@ export function CodeComparisonTabs() {
           onClick={() => setActiveTab('postgres')}
           className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
             activeTab === 'postgres'
-              ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-lg shadow-blue-500/20'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-gradient-to-r from-blue-500 to-cyan-500 text-slate-50 shadow-lg shadow-blue-500/20'
+              : 'text-slate-400 hover:text-slate-50'
           }`}
         >
           <Database className="h-4 w-4" />
@@ -92,8 +92,8 @@ export function CodeComparisonTabs() {
           onClick={() => setActiveTab('mongodb')}
           className={`flex items-center space-x-2 rounded-lg px-4 py-2 text-xs font-bold transition-all ${
             activeTab === 'mongodb'
-              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg shadow-emerald-500/20'
-              : 'text-slate-400 hover:text-white'
+              ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-50 shadow-lg shadow-emerald-500/20'
+              : 'text-slate-400 hover:text-slate-50'
           }`}
         >
           <Sparkles className="h-4 w-4" />

@@ -14,12 +14,12 @@ export function Header() {
                 <Database className="h-5 w-5 text-cyber-emerald group-hover:rotate-12 transition-transform" />
               </div>
             </div>
-            <span className="text-xl font-bold tracking-tight text-white font-outfit">
+            <span className="text-xl font-bold tracking-tight text-slate-50">
               Morph<span className="text-gradient-emerald-cyan">DB</span>
             </span>
           </Link>
 
-          <div className="hidden sm:flex items-center space-x-1.5 rounded-full bg-cyber-emerald/10 px-3 py-1 text-[11px] font-semibold text-cyber-emerald border border-cyber-emerald/20">
+          <div className="hidden sm:flex items-center space-x-1.5 rounded-full bg-cyber-emerald/10 px-3 py-1 text-xs font-semibold text-cyber-emerald border border-cyber-emerald/20">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyber-emerald opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-cyber-emerald"></span>
@@ -50,17 +50,18 @@ export function Header() {
 
         {/* Search Launcher & GitHub CTA */}
         <div className="flex items-center space-x-3">
-          <button className="hidden sm:flex items-center space-x-3 h-9 w-60 rounded-xl bg-card/90 px-3 text-xs text-slate-400 border border-card-border hover:border-cyber-emerald/40 hover:text-white transition-all shadow-inner">
+          <button className="hidden sm:flex items-center space-x-3 h-9 w-60 rounded-xl bg-card/90 px-3 text-xs text-slate-400 border border-card-border hover:border-cyber-emerald/40 hover:text-slate-50 transition-all shadow-inner">
             <Search className="h-4 w-4 text-cyber-emerald" />
             <span className="flex-1 text-left">Quick Search...</span>
-            <kbd className="rounded bg-background px-1.5 py-0.5 text-[10px] font-mono text-slate-400 border border-card-border">⌘K</kbd>
+            <kbd className="rounded bg-background px-1.5 py-0.5 text-xs font-mono text-slate-400 border border-card-border">⌘K</kbd>
           </button>
 
           <a
             href="https://github.com/akshaykumar33/Swivora-dbSwitch"
             target="_blank"
             rel="noreferrer"
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-card text-slate-300 hover:text-white border border-card-border hover:border-cyber-emerald/40 transition-colors glass-card-sexy"
+            aria-label="MorphDB on GitHub"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-card text-slate-300 hover:text-slate-50 border border-card-border hover:border-cyber-emerald/40 transition-colors glass-card-sexy"
           >
             <Github className="h-5 w-5" />
           </a>
